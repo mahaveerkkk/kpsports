@@ -15,6 +15,7 @@ import {
   PackageSearch,
   Home,
   LayoutGrid,
+  ChevronDown,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -27,6 +28,7 @@ export default function Navbar({
   const { items, totalPieces, subtotal, advanceDue, isDrawerOpen, openDrawer, closeDrawer, removeItem } =
     useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
     <>
@@ -60,26 +62,74 @@ export default function Navbar({
           </Link>
 
           <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/" className="hover:text-white transition-colors relative py-1 group">
               Atelier
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#ff3b1d] group-hover:w-full transition-all duration-300" />
             </Link>
-            <Link href="/#catalog" className="hover:text-white transition-colors">
-              Archive
-            </Link>
+
+            <div
+              className="relative"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setDropdownOpen((v) => !v)}
+                className="hover:text-white transition-colors inline-flex items-center gap-1 py-1 cursor-pointer uppercase"
+              >
+                Collections <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownOpen ? 'rotate-180 text-[#ff3b1d]' : ''}`} />
+              </button>
+              <AnimatePresence>
+                {dropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute top-full left-0 mt-2 w-60 rounded-2xl bg-[#0e0e12]/95 backdrop-blur-2xl border border-white/15 p-2 shadow-2xl"
+                  >
+                    {[
+                      { label: 'All 2026 Archive', sub: 'Full custom catalog', href: '/#catalog' },
+                      { label: 'Cricket Jerseys', sub: '180 GSM Honeycomb', href: '/#catalog' },
+                      { label: 'Football Kits', sub: '4-Way Aero Stretch', href: '/#catalog' },
+                      { label: 'Corporate Polos', sub: 'Double Pique Knit', href: '/#catalog' },
+                    ].map((entry) => (
+                      <Link
+                        key={entry.label}
+                        href={entry.href}
+                        onClick={() => setDropdownOpen(false)}
+                        className="block px-3.5 py-2.5 rounded-xl hover:bg-white/5 transition-colors group"
+                      >
+                        <div className="text-xs font-extrabold text-white group-hover:text-[#ff3b1d] transition-colors">
+                          {entry.label}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 normal-case tracking-normal">
+                          {entry.sub}
+                        </div>
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             <Link
               href="/studio"
-              className="hover:text-[#ff3b1d] transition-colors inline-flex items-center gap-1.5 text-zinc-200"
+              className="hover:text-[#ff3b1d] transition-colors inline-flex items-center gap-1.5 text-zinc-200 relative py-1 group"
             >
               <Palette className="w-3.5 h-3.5 text-[#ff3b1d]" /> 2D Studio
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#ff3b1d] group-hover:w-full transition-all duration-300" />
             </Link>
-            <Link href="/#estimator" className="hover:text-white transition-colors">
+            <Link href="/#estimator" className="hover:text-white transition-colors relative py-1 group">
               Quote Lab
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#ff3b1d] group-hover:w-full transition-all duration-300" />
             </Link>
             <Link
               href="/track"
-              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#ff3b1d] transition-colors"
+              className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-[#ff3b1d] transition-colors relative py-1 group"
             >
               <PackageSearch className="w-3.5 h-3.5 text-[#ff3b1d]" /> Track Order
+              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#ff3b1d] group-hover:w-full transition-all duration-300" />
             </Link>
           </nav>
 
