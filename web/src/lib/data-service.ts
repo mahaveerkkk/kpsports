@@ -1,10 +1,13 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { getSupabaseAdmin, isSupabaseConfigured } from './supabase';
 import { INITIAL_PRODUCTS } from './catalog-data';
 import { Inquiry, Order, Product, StoreSettings } from '@/types';
 
-const DATA_DIR = path.join(process.cwd(), '.data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'kpsports-data')
+  : path.join(process.cwd(), '.data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
@@ -18,24 +21,29 @@ const DEFAULT_SETTINGS: StoreSettings = {
   defaultMoq: 12,
 };
 
-function ensureLocalStore() {
-  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (!fs.existsSync(PRODUCTS_FILE)) {
-    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(INITIAL_PRODUCTS, null, 2));
-  }
-  if (!fs.existsSync(ORDERS_FILE)) {
-    fs.writeFileSync(ORDERS_FILE, JSON.stringify([], null, 2));
-  }
-  if (!fs.existsSync(INQUIRIES_FILE)) {
-    fs.writeFileSync(INQUIRIES_FILE, JSON.stringify([], null, 2));
-  }
-  if (!fs.existsSync(SETTINGS_FILE)) {
-    fs.writeFileSync(SETTINGS_FILE, JSON.stringify(DEFAULT_SETTINGS, null, 2));
+function ensureLocalStore(): boolean {
+  try {
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(PRODUCTS_FILE)) {
+      fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(INITIAL_PRODUCTS, null, 2));
+    }
+    if (!fs.existsSync(ORDERS_FILE)) {
+      fs.writeFileSync(ORDERS_FILE, JSON.stringify([], null, 2));
+    }
+    if (!fs.existsSync(INQUIRIES_FILE)) {
+      fs.writeFileSync(INQUIRIES_FILE, JSON.stringify([], null, 2));
+    }
+    if (!fs.existsSync(SETTINGS_FILE)) {
+      fs.writeFileSync(SETTINGS_FILE, JSON.stringify(DEFAULT_SETTINGS, null, 2));
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
 function readLocal<T>(filePath: string, fallback: T): T {
-  ensureLocalStore();
+  if (!ensureLocalStore()) return fallback;
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf8')) as T;
   } catch {
@@ -44,8 +52,12 @@ function readLocal<T>(filePath: string, fallback: T): T {
 }
 
 function writeLocal<T>(filePath: string, data: T): void {
-  ensureLocalStore();
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+  if (!ensureLocalStore()) return;
+  try {
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+  } catch {
+    // ignore read-only fs errors
+  }
 }
 
 // ─────────────────────────────────────────
@@ -80,8 +92,9 @@ export async function listProducts(includeInactive = false): Promise<Product[]> 
       let query = sb.from('products').select('*').order('created_at', { ascending: false });
       if (!includeInactive) query = query.eq('is_active', true);
       const { data, error } = await query;
-      if (!error && data && data.length > 0) {
-        return data.map(mapSupabaseProduct);
+      if (!error && data) {
+        if (data.length > 0) return data.map(mapSupabaseProduct);
+        return includeInactive ? INITIAL_PRODUCTS : INITIAL_PRODUCTS.filter((p) => p.isActive !== false);
       }
     }
   }
