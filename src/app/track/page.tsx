@@ -58,25 +58,25 @@ export default function TrackOrderPage() {
   const currentIdx = order ? STAGES.findIndex((s) => s.status === order.productionStatus) : -1;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090b]">
+    <div className="min-h-screen flex flex-col bg-[#060608]">
       <Navbar />
       <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-14 space-y-10 flex-1">
         <div className="text-center space-y-3">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-white/10 text-[#c8ff00] text-[11px] font-extrabold uppercase tracking-widest">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-white/10 text-[#ff3b1d] text-[11px] font-extrabold uppercase tracking-widest">
             <PackageSearch className="w-3.5 h-3.5" /> Live Production Tracker
           </span>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold uppercase text-white">
             Track Your Squad Order
           </h1>
           <p className="text-sm text-zinc-400">
-            Enter your Order ID (e.g. <code className="text-[#c8ff00]">KPS-123456-789</code>) and
+            Enter your Order ID (e.g. <code className="text-[#ff3b1d]">KPS-123456-789</code>) and
             registered WhatsApp/Phone number.
           </p>
         </div>
 
         <form
           onSubmit={handleTrack}
-          className="p-6 rounded-3xl bg-[#111114] border border-white/10 grid sm:grid-cols-3 gap-4"
+          className="p-6 rounded-3xl bg-[#0c0c10] border border-white/10 grid sm:grid-cols-3 gap-4"
         >
           <input
             required
@@ -95,7 +95,7 @@ export default function TrackOrderPage() {
           <button
             type="submit"
             disabled={loading}
-            className="py-3.5 rounded-xl bg-[#c8ff00] hover:bg-white text-zinc-950 font-black text-xs uppercase tracking-widest cursor-pointer"
+            className="py-3.5 rounded-xl bg-[#ff3b1d] hover:bg-white text-zinc-950 font-black text-xs uppercase tracking-widest cursor-pointer"
           >
             {loading ? 'Searching...' : 'Track Status'}
           </button>
@@ -111,11 +111,11 @@ export default function TrackOrderPage() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="p-6 sm:p-8 rounded-3xl bg-[#111114] border border-white/10 space-y-8"
+            className="p-6 sm:p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-8"
           >
             <div className="flex flex-wrap justify-between items-start gap-4 border-b border-white/10 pb-6">
               <div>
-                <div className="text-xs font-bold uppercase tracking-widest text-[#c8ff00]">
+                <div className="text-xs font-bold uppercase tracking-widest text-[#ff3b1d]">
                   {order.orderNumber}
                 </div>
                 <h2 className="text-2xl font-black text-white mt-1">
@@ -125,7 +125,7 @@ export default function TrackOrderPage() {
               </div>
               <div className="text-right">
                 <div className="text-xs text-zinc-400">Balance Due on Dispatch</div>
-                <div className="font-display text-3xl font-extrabold text-[#c8ff00]">
+                <div className="font-display text-3xl font-extrabold text-[#ff3b1d]">
                   ₹{order.balanceDue.toLocaleString('en-IN')}
                 </div>
               </div>
@@ -144,12 +144,12 @@ export default function TrackOrderPage() {
                       key={stage.status}
                       className={`p-3.5 rounded-2xl border text-center space-y-2 ${
                         done
-                          ? 'bg-[#c8ff00]/10 border-[#c8ff00]/60 text-white'
+                          ? 'bg-[#ff3b1d]/10 border-[#ff3b1d]/60 text-white'
                           : 'bg-black/30 border-white/10 text-zinc-500'
                       }`}
                     >
                       <stage.icon
-                        className={`w-5 h-5 mx-auto ${done ? 'text-[#c8ff00]' : 'text-zinc-600'}`}
+                        className={`w-5 h-5 mx-auto ${done ? 'text-[#ff3b1d]' : 'text-zinc-600'}`}
                       />
                       <div className="text-[11px] font-bold leading-tight">{stage.label}</div>
                     </div>
@@ -167,7 +167,7 @@ export default function TrackOrderPage() {
                   <span>
                     {it.title} ({it.fabric}, {it.collar})
                   </span>
-                  <span className="font-bold text-[#c8ff00]">{it.quantity} pcs</span>
+                  <span className="font-bold text-[#ff3b1d]">{it.quantity} pcs</span>
                 </div>
               ))}
             </div>

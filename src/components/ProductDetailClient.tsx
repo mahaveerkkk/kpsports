@@ -126,13 +126,13 @@ export default function ProductDetailClient({ product }: { product: Product }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090b]">
+    <div className="min-h-screen flex flex-col bg-[#060608]">
       <Navbar />
 
       <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-10 space-y-10">
         <Link
           href="/#catalog"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#c8ff00] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-[#ff3b1d] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Catalog
         </Link>
@@ -140,17 +140,17 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Left: Image & Specs */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <div className="rounded-3xl overflow-hidden border border-white/10 bg-[#111114] aspect-square relative">
+            <div className="rounded-3xl overflow-hidden border border-white/10 bg-[#0c0c10] aspect-square relative">
               <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
               {product.tag && (
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#c8ff00] text-slate-950 text-xs font-extrabold uppercase">
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#ff3b1d] text-slate-950 text-xs font-extrabold uppercase">
                   {product.tag}
                 </span>
               )}
             </div>
 
             <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#c8ff00]">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#ff3b1d]">
                 Technical Specifications
               </h3>
               <ul className="space-y-2.5">
@@ -167,23 +167,23 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           {/* Right: Configurator & Roster */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#c8ff00]">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#ff3b1d]">
                 {product.category} • MOQ {product.moq} Pieces
               </div>
               <h1 className="text-3xl sm:text-4xl font-black text-white">{product.title}</h1>
               <p className="text-sm text-slate-400 leading-relaxed">{product.description}</p>
 
-              <div className="p-4 rounded-2xl bg-[#c8ff00]/10 border border-[#c8ff00]/30 flex flex-wrap items-center justify-between gap-4">
+              <div className="p-4 rounded-2xl bg-[#ff3b1d]/10 border border-[#ff3b1d]/30 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="text-3xl font-black text-white">
                     ₹{unitPrice}{' '}
                     <span className="text-sm font-normal text-slate-400">/ piece</span>
                   </div>
-                  <div className="text-xs text-[#d9ff4d] font-semibold mt-0.5">{tierLabel}</div>
+                  <div className="text-xs text-[#ff6b52] font-semibold mt-0.5">{tierLabel}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-slate-400">Estimated Kit Total ({qty} pcs)</div>
-                  <div className="text-xl font-black text-[#c8ff00]">
+                  <div className="text-xl font-black text-[#ff3b1d]">
                     ₹{subtotal.toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -191,9 +191,9 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             </div>
 
             {/* Fabric, Collar, Team & Logo */}
-            <div className="p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-5">
+            <div className="p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-5">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#c8ff00]" /> 1. Kit Specifications
+                <Sparkles className="w-4 h-4 text-[#ff3b1d]" /> 1. Kit Specifications
               </h2>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -205,7 +205,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     value={teamName}
                     onChange={(e) => setTeamName(e.target.value)}
                     placeholder="e.g. Royal Strikers XI"
-                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-[#c8ff00]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff3b1d]"
                   />
                 </div>
                 <div>
@@ -246,7 +246,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                   <select
                     value={fabric}
                     onChange={(e) => setFabric(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white focus:outline-none focus:border-[#c8ff00]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#060608] border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff3b1d]"
                   >
                     {(product.fabrics || ['160 GSM Micro-Dot Dry-Fit', '180 GSM Honeycomb Mesh']).map(
                       (f) => (
@@ -264,7 +264,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                   <select
                     value={collar}
                     onChange={(e) => setCollar(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white focus:outline-none focus:border-[#c8ff00]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#060608] border border-white/10 text-sm text-white focus:outline-none focus:border-[#ff3b1d]"
                   >
                     {(product.collars || ['Round Neck', 'V-Neck', 'Chinese Collar', 'Polo Collar']).map(
                       (c) => (
@@ -283,7 +283,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 </label>
                 <div className="flex items-center gap-3">
                   <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white cursor-pointer">
-                    <Upload className="w-4 h-4 text-[#c8ff00]" />
+                    <Upload className="w-4 h-4 text-[#ff3b1d]" />
                     {uploadingLogo ? 'Uploading...' : 'Upload Logo PNG/JPG'}
                     <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
                   </label>
@@ -299,24 +299,24 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             </div>
 
             {/* Player Roster Builder */}
-            <div className="p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-4">
+            <div className="p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#c8ff00]" /> 2. Player Names, Numbers &amp; Sizes
+                  <Users className="w-4 h-4 text-[#ff3b1d]" /> 2. Player Names, Numbers &amp; Sizes
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowBulkModal(!showBulkModal)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#c8ff00]/15 text-[#d9ff4d] text-xs font-bold hover:bg-[#c8ff00]/25 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ff3b1d]/15 text-[#ff6b52] text-xs font-bold hover:bg-[#ff3b1d]/25 cursor-pointer"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5" /> Bulk CSV Paste
                 </button>
               </div>
 
               {showBulkModal && (
-                <div className="p-4 rounded-2xl bg-black/50 border border-[#c8ff00]/30 space-y-3">
+                <div className="p-4 rounded-2xl bg-black/50 border border-[#ff3b1d]/30 space-y-3">
                   <p className="text-xs text-slate-300">
-                    Paste one player per line as <code className="text-[#c8ff00]">Name, Number, Size</code>{' '}
+                    Paste one player per line as <code className="text-[#ff3b1d]">Name, Number, Size</code>{' '}
                     (e.g. <code className="text-slate-400">Virat, 18, L</code>):
                   </p>
                   <textarea
@@ -324,12 +324,12 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                     value={bulkPaste}
                     onChange={(e) => setBulkPaste(e.target.value)}
                     placeholder={'Rohit, 45, L\nVirat, 18, M\nBumrah, 93, XL'}
-                    className="w-full p-3 rounded-xl bg-[#09090b] border border-white/10 text-xs text-white font-mono"
+                    className="w-full p-3 rounded-xl bg-[#060608] border border-white/10 text-xs text-white font-mono"
                   />
                   <button
                     type="button"
                     onClick={applyBulkPaste}
-                    className="px-4 py-2 rounded-lg bg-[#c8ff00] text-slate-950 text-xs font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-[#ff3b1d] text-slate-950 text-xs font-bold cursor-pointer"
                   >
                     Apply Roster
                   </button>
@@ -346,20 +346,20 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                       value={player.name}
                       onChange={(e) => updatePlayer(idx, { name: e.target.value })}
                       placeholder={`Player ${idx + 1} Name`}
-                      className="col-span-5 px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-[#c8ff00]"
+                      className="col-span-5 px-3 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-[#ff3b1d]"
                     />
                     <input
                       value={player.number}
                       onChange={(e) => updatePlayer(idx, { number: e.target.value })}
                       placeholder="#"
-                      className="col-span-2 px-2 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-white text-center focus:outline-none focus:border-[#c8ff00]"
+                      className="col-span-2 px-2 py-2 rounded-lg bg-black/40 border border-white/10 text-xs text-white text-center focus:outline-none focus:border-[#ff3b1d]"
                     />
                     <select
                       value={player.size}
                       onChange={(e) =>
                         updatePlayer(idx, { size: e.target.value as PlayerRosterEntry['size'] })
                       }
-                      className="col-span-3 px-2 py-2 rounded-lg bg-[#09090b] border border-white/10 text-xs text-white"
+                      className="col-span-3 px-2 py-2 rounded-lg bg-[#060608] border border-white/10 text-xs text-white"
                     >
                       {SIZES.map((s) => (
                         <option key={s} value={s}>
@@ -382,7 +382,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               <button
                 type="button"
                 onClick={() => adjustQty(qty + 1)}
-                className="w-full py-2.5 rounded-xl border border-dashed border-white/20 text-xs font-bold text-slate-300 hover:border-[#c8ff00] hover:text-[#c8ff00] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 rounded-xl border border-dashed border-white/20 text-xs font-bold text-slate-300 hover:border-[#ff3b1d] hover:text-[#ff3b1d] inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Another Player
               </button>
@@ -391,7 +391,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             <button
               type="button"
               onClick={handleAddToBag}
-              className="w-full py-4 rounded-2xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-base inline-flex items-center justify-center gap-2 shadow-xl shadow-[#c8ff00]/20 transition-all cursor-pointer"
+              className="w-full py-4 rounded-2xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-base inline-flex items-center justify-center gap-2 shadow-xl shadow-[#ff3b1d]/20 transition-all cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" /> Add {qty} Custom Jerseys to Kit Bag — ₹
               {subtotal.toLocaleString('en-IN')}

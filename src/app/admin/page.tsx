@@ -337,11 +337,11 @@ export default function AdminPage() {
   // LOGIN SCREEN
   if (!token) {
     return (
-      <div className="min-h-screen bg-[#09090b] flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-3xl bg-[#111114] border border-white/10 p-8 space-y-6 shadow-2xl">
+      <div className="min-h-screen bg-[#060608] flex items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-3xl bg-[#0c0c10] border border-white/10 p-8 space-y-6 shadow-2xl">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#c8ff00]/15 border border-[#c8ff00]/30 flex items-center justify-center mx-auto">
-              <ShieldCheck className="w-6 h-6 text-[#c8ff00]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#ff3b1d]/15 border border-[#ff3b1d]/30 flex items-center justify-center mx-auto">
+              <ShieldCheck className="w-6 h-6 text-[#ff3b1d]" />
             </div>
             <h1 className="text-2xl font-black text-white">KP Sports Command Center</h1>
             <p className="text-xs text-slate-400">
@@ -369,14 +369,14 @@ export default function AdminPage() {
             {loginError && <p className="text-xs text-red-400 font-semibold">{loginError}</p>}
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
             >
               Unlock Admin Dashboard
             </button>
           </form>
 
           <div className="text-center pt-2">
-            <Link href="/" className="text-xs text-slate-400 hover:text-[#c8ff00]">
+            <Link href="/" className="text-xs text-slate-400 hover:text-[#ff3b1d]">
               ← Back to Storefront
             </Link>
           </div>
@@ -400,7 +400,7 @@ export default function AdminPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#09090b] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#060608] flex flex-col lg:flex-row">
       {toast && (
         <div className="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-xl flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4" /> {toast}
@@ -413,7 +413,7 @@ export default function AdminPage() {
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xl font-black text-white">
-                <span className="text-[#c8ff00]">KP</span> ADMIN
+                <span className="text-[#ff3b1d]">KP</span> ADMIN
               </span>
               <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 mt-0.5">
                 <Database className="w-3 h-3" />
@@ -438,7 +438,7 @@ export default function AdminPage() {
                 onClick={() => setTab(item.id as Tab)}
                 className={`px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2.5 whitespace-nowrap cursor-pointer transition-all ${
                   tab === item.id
-                    ? 'bg-[#c8ff00] text-slate-950'
+                    ? 'bg-[#ff3b1d] text-slate-950'
                     : 'text-slate-400 hover:bg-white/5 hover:text-white'
                 }`}
               >
@@ -465,12 +465,12 @@ export default function AdminPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {[
-                { label: 'Total Order Value', val: `₹${stats.totalRevenue.toLocaleString('en-IN')}`, sub: `${orders.length} total orders`, icon: TrendingUp, color: 'text-[#c8ff00]' },
+                { label: 'Total Order Value', val: `₹${stats.totalRevenue.toLocaleString('en-IN')}`, sub: `${orders.length} total orders`, icon: TrendingUp, color: 'text-[#ff3b1d]' },
                 { label: '50% Advance Collected', val: `₹${stats.totalAdvance.toLocaleString('en-IN')}`, sub: 'Verified Razorpay/Booking', icon: IndianRupee, color: 'text-emerald-400' },
                 { label: 'Balance Due on Dispatch', val: `₹${stats.totalBalance.toLocaleString('en-IN')}`, sub: 'Remaining 50% receivable', icon: ClipboardList, color: 'text-sky-400' },
                 { label: 'Active Catalog & Leads', val: `${stats.activeProducts} Kits`, sub: `${stats.newLeads} new bulk inquiries`, icon: Users, color: 'text-purple-400' },
               ].map((kpi) => (
-                <div key={kpi.label} className="p-5 rounded-2xl bg-[#111114] border border-white/10 space-y-2">
+                <div key={kpi.label} className="p-5 rounded-2xl bg-[#0c0c10] border border-white/10 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-slate-400">{kpi.label}</span>
                     <kpi.icon className={`w-4 h-4 ${kpi.color}`} />
@@ -482,7 +482,7 @@ export default function AdminPage() {
             </div>
 
             {/* Category Revenue Bar Chart */}
-            <div className="p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-4">
+            <div className="p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-4">
               <h2 className="text-base font-bold text-white">Revenue by Sportswear Category</h2>
               <div className="space-y-3">
                 {Object.entries(stats.categoryTotals).map(([cat, amount]) => {
@@ -492,10 +492,10 @@ export default function AdminPage() {
                     <div key={cat} className="space-y-1">
                       <div className="flex justify-between text-xs">
                         <span className="uppercase font-bold text-slate-300">{cat}</span>
-                        <span className="text-[#c8ff00] font-bold">₹{amount.toLocaleString('en-IN')}</span>
+                        <span className="text-[#ff3b1d] font-bold">₹{amount.toLocaleString('en-IN')}</span>
                       </div>
                       <div className="h-2.5 rounded-full bg-white/5 overflow-hidden">
-                        <div className="h-full bg-[#c8ff00] rounded-full" style={{ width: `${pct}%` }} />
+                        <div className="h-full bg-[#ff3b1d] rounded-full" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
                   );
@@ -519,7 +519,7 @@ export default function AdminPage() {
                 />
                 <button
                   onClick={openAddProduct}
-                  className="px-4 py-2.5 rounded-xl bg-[#c8ff00] hover:bg-white text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add Jersey
                 </button>
@@ -528,12 +528,12 @@ export default function AdminPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filteredProducts.map((p) => (
-                <div key={p.id} className="p-4 rounded-2xl bg-[#111114] border border-white/10 flex gap-4">
+                <div key={p.id} className="p-4 rounded-2xl bg-[#0c0c10] border border-white/10 flex gap-4">
                   <img src={p.image} alt={p.title} className="w-20 h-20 rounded-xl object-cover shrink-0" />
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] uppercase font-bold text-[#c8ff00]">{p.category}</span>
+                        <span className="text-[10px] uppercase font-bold text-[#ff3b1d]">{p.category}</span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${p.isActive !== false ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400'}`}>
                           {p.isActive !== false ? 'Active' : 'Hidden'}
                         </span>
@@ -577,7 +577,7 @@ export default function AdminPage() {
                 <select
                   value={orderFilter}
                   onChange={(e) => setOrderFilter(e.target.value)}
-                  className="px-4 py-2 rounded-xl bg-[#111114] border border-white/10 text-xs text-white"
+                  className="px-4 py-2 rounded-xl bg-[#0c0c10] border border-white/10 text-xs text-white"
                 >
                   <option value="all">All Stages</option>
                   {PRODUCTION_STAGES.map((st) => (
@@ -588,18 +588,18 @@ export default function AdminPage() {
             </div>
 
             {filteredOrders.length === 0 ? (
-              <div className="p-12 rounded-3xl bg-[#111114] border border-white/10 text-center text-sm text-slate-400">
+              <div className="p-12 rounded-3xl bg-[#0c0c10] border border-white/10 text-center text-sm text-slate-400">
                 No orders in this stage yet.
               </div>
             ) : (
               <div className="space-y-4">
                 {filteredOrders.map((o) => (
-                  <div key={o.id} className="p-5 rounded-2xl bg-[#111114] border border-white/10 space-y-4">
+                  <div key={o.id} className="p-5 rounded-2xl bg-[#0c0c10] border border-white/10 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <div className="text-sm font-black text-white">
                           {o.orderNumber} — {o.customerName}{' '}
-                          <span className="text-xs font-normal text-[#c8ff00]">({o.teamName || 'Squad'})</span>
+                          <span className="text-xs font-normal text-[#ff3b1d]">({o.teamName || 'Squad'})</span>
                         </div>
                         <div className="text-xs text-slate-400 mt-0.5">
                           {o.customerPhone} • {o.customerEmail} • Total ₹{o.grandTotal.toLocaleString('en-IN')} (Paid ₹{o.amountPaid.toLocaleString('en-IN')})
@@ -610,7 +610,7 @@ export default function AdminPage() {
                         <select
                           value={o.productionStatus}
                           onChange={(e) => updateOrderStatus(o.id, { productionStatus: e.target.value as ProductionStatus })}
-                          className="px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 text-xs font-bold text-[#d9ff4d]"
+                          className="px-3 py-1.5 rounded-lg bg-black/50 border border-white/10 text-xs font-bold text-[#ff6b52]"
                         >
                           {PRODUCTION_STAGES.map((st) => (
                             <option key={st} value={st}>{st}</option>
@@ -642,16 +642,16 @@ export default function AdminPage() {
           <div className="space-y-6">
             <h1 className="text-2xl font-black text-white">Bulk Inquiries (Lead CRM)</h1>
             {inquiries.length === 0 ? (
-              <div className="p-12 rounded-3xl bg-[#111114] border border-white/10 text-center text-sm text-slate-400">
+              <div className="p-12 rounded-3xl bg-[#0c0c10] border border-white/10 text-center text-sm text-slate-400">
                 No bulk inquiries submitted yet.
               </div>
             ) : (
               <div className="grid gap-4">
                 {inquiries.map((inq) => (
-                  <div key={inq.id} className="p-5 rounded-2xl bg-[#111114] border border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <div key={inq.id} className="p-5 rounded-2xl bg-[#0c0c10] border border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="text-sm font-bold text-white">
-                        {inq.name} <span className="text-xs text-[#c8ff00]">({inq.quantity} pcs • {inq.category})</span>
+                        {inq.name} <span className="text-xs text-[#ff3b1d]">({inq.quantity} pcs • {inq.category})</span>
                       </div>
                       <div className="text-xs text-slate-400">{inq.phone} • {inq.email}</div>
                       {inq.message && <p className="text-xs text-slate-300 pt-1">{inq.message}</p>}
@@ -684,7 +684,7 @@ export default function AdminPage() {
 
         {/* TAB 5: SETTINGS */}
         {tab === 'settings' && (
-          <form onSubmit={saveSettings} className="max-w-2xl p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-5">
+          <form onSubmit={saveSettings} className="max-w-2xl p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-5">
             <h1 className="text-xl font-black text-white">Storefront &amp; Business Settings</h1>
             <div>
               <label className="block text-xs font-bold text-slate-400 mb-1.5">Top Announcement Bar</label>
@@ -724,7 +724,7 @@ export default function AdminPage() {
             </div>
             <button
               type="submit"
-              className="px-6 py-3 rounded-xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
             >
               Save Settings
             </button>
@@ -737,7 +737,7 @@ export default function AdminPage() {
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={saveProduct}
-            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#111114] border border-white/15 p-6 space-y-4"
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#0c0c10] border border-white/15 p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-white">
@@ -759,7 +759,7 @@ export default function AdminPage() {
               <select
                 value={prodForm.category}
                 onChange={(e) => setProdForm({ ...prodForm, category: e.target.value as Product['category'] })}
-                className="px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-white/10 text-sm text-white"
+                className="px-3.5 py-2.5 rounded-xl bg-[#060608] border border-white/10 text-sm text-white"
               >
                 <option value="cricket">Cricket</option>
                 <option value="football">Football</option>
@@ -795,7 +795,7 @@ export default function AdminPage() {
 
             <div className="flex items-center gap-3">
               <label className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer">
-                <Upload className="w-4 h-4 text-[#c8ff00]" />
+                <Upload className="w-4 h-4 text-[#ff3b1d]" />
                 {uploadingImg ? 'Uploading...' : 'Upload Photo'}
                 <input type="file" accept="image/*" onChange={handleProductImageUpload} className="hidden" />
               </label>
@@ -844,7 +844,7 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-sm cursor-pointer"
             >
               {editingProduct ? 'Save Changes' : 'Publish Product'}
             </button>
@@ -855,7 +855,7 @@ export default function AdminPage() {
       {/* ROSTER VIEW MODAL */}
       {rosterOrder && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#111114] border border-white/15 p-6 space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#0c0c10] border border-white/15 p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black text-white">
                 Production Roster — {rosterOrder.orderNumber}
@@ -866,7 +866,7 @@ export default function AdminPage() {
             </div>
             {rosterOrder.items.map((item) => (
               <div key={item.cartItemId} className="space-y-2 border-t border-white/10 pt-3">
-                <div className="text-sm font-bold text-[#c8ff00]">
+                <div className="text-sm font-bold text-[#ff3b1d]">
                   {item.title} • {item.teamName} ({item.fabric}, {item.collar})
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-xs font-bold text-slate-400 border-b border-white/10 pb-1">

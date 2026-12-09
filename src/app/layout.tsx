@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google';
+import { Syne, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 
-const barlow = Barlow_Condensed({
+const syne = Syne({
   subsets: ['latin'],
   weight: ['600', '700', '800'],
   variable: '--font-display',
@@ -17,15 +17,15 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'KP SPORTS — Pro-Grade Custom Teamwear & Sublimation Studio',
+  title: 'KP SPORTS — Bespoke Athletic Atelier & Custom Teamwear',
   description:
-    'Engineered custom cricket, football, polo & athletic teamwear. Architectural fit, fade-free sublimation, MOQ 12 pieces.',
+    'Bespoke sublimated cricket, football, polo & athletic teamwear. Engineered in India. MOQ 12 pieces.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${jakarta.variable} dark`}>
-      <body className="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-[#c8ff00] selection:text-zinc-950 font-sans">
+    <html lang="en" className={`${syne.variable} ${jakarta.variable} dark`}>
+      <body className="min-h-screen bg-[#060608] text-zinc-100 antialiased selection:bg-[#ff3b1d] selection:text-white font-sans">
         <CartProvider>{children}</CartProvider>
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       </body>

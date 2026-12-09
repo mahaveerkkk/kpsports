@@ -112,10 +112,10 @@ export default function CheckoutPage() {
 
   if (completedOrder) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#09090b]">
+      <div className="min-h-screen flex flex-col bg-[#060608]">
         <Navbar />
         <main className="max-w-3xl mx-auto w-full px-4 py-12">
-          <div className="rounded-3xl bg-[#111114] border border-emerald-500/30 p-8 space-y-6 print:bg-white print:text-slate-900 print:border-slate-300">
+          <div className="rounded-3xl bg-[#0c0c10] border border-emerald-500/30 p-8 space-y-6 print:bg-white print:text-slate-900 print:border-slate-300">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 print:border-slate-300 pb-6">
               <div>
                 <div className="inline-flex items-center gap-2 text-emerald-400 print:text-emerald-700 font-bold text-sm mb-2">
@@ -130,7 +130,7 @@ export default function CheckoutPage() {
               </div>
               <button
                 onClick={() => window.print()}
-                className="no-print px-4 py-2.5 rounded-xl bg-[#c8ff00] text-slate-950 text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
+                className="no-print px-4 py-2.5 rounded-xl bg-[#ff3b1d] text-slate-950 text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" /> Print / Save PDF
               </button>
@@ -183,7 +183,7 @@ export default function CheckoutPage() {
                 <span>50% Advance Paid</span>
                 <span>₹{completedOrder.amountPaid.toLocaleString('en-IN')}</span>
               </div>
-              <div className="flex justify-between text-[#c8ff00] print:text-amber-700 font-bold">
+              <div className="flex justify-between text-[#ff3b1d] print:text-amber-700 font-bold">
                 <span>Balance Due Before Dispatch</span>
                 <span>₹{completedOrder.balanceDue.toLocaleString('en-IN')}</span>
               </div>
@@ -191,7 +191,7 @@ export default function CheckoutPage() {
 
             <Link
               href="/"
-              className="no-print inline-flex items-center gap-2 text-sm font-bold text-[#c8ff00] hover:underline"
+              className="no-print inline-flex items-center gap-2 text-sm font-bold text-[#ff3b1d] hover:underline"
             >
               <ArrowLeft className="w-4 h-4" /> Return to Storefront
             </Link>
@@ -203,17 +203,17 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090b]">
+    <div className="min-h-screen flex flex-col bg-[#060608]">
       <Navbar />
       <main className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10">
         <h1 className="text-3xl font-black text-white mb-8">Secure 50% Advance Checkout</h1>
 
         {items.length === 0 ? (
-          <div className="p-12 rounded-3xl bg-[#111114] border border-white/10 text-center space-y-4">
+          <div className="p-12 rounded-3xl bg-[#0c0c10] border border-white/10 text-center space-y-4">
             <p className="text-slate-300 font-semibold">Your kit bag is currently empty.</p>
             <Link
               href="/#catalog"
-              className="inline-block px-6 py-3 rounded-xl bg-[#c8ff00] text-slate-950 font-bold text-sm"
+              className="inline-block px-6 py-3 rounded-xl bg-[#ff3b1d] text-slate-950 font-bold text-sm"
             >
               Browse Jerseys
             </Link>
@@ -222,7 +222,7 @@ export default function CheckoutPage() {
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <form
               onSubmit={handleCheckout}
-              className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#111114] border border-white/10 space-y-5"
+              className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-5"
             >
               <h2 className="text-lg font-bold text-white">Shipping &amp; Billing Details</h2>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -271,7 +271,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-2xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-base inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full py-4 rounded-2xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-base inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <Lock className="w-4 h-4" />
                 {loading
@@ -284,7 +284,7 @@ export default function CheckoutPage() {
               </p>
             </form>
 
-            <div className="lg:col-span-5 p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-4">
+            <div className="lg:col-span-5 p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-4">
               <h2 className="text-lg font-bold text-white">Order Summary</h2>
               <div className="space-y-3 border-b border-white/10 pb-4">
                 {items.map((item) => (
@@ -316,7 +316,7 @@ export default function CheckoutPage() {
                   <span>Grand Total</span>
                   <span>₹{grandTotal.toLocaleString('en-IN')}</span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#c8ff00]/10 border border-[#c8ff00]/30 flex justify-between font-black text-[#c8ff00] mt-2">
+                <div className="p-3 rounded-xl bg-[#ff3b1d]/10 border border-[#ff3b1d]/30 flex justify-between font-black text-[#ff3b1d] mt-2">
                   <span>50% Advance Payable Now</span>
                   <span>₹{advanceDue.toLocaleString('en-IN')}</span>
                 </div>

@@ -33,7 +33,7 @@ export default function StudioPage() {
     ctx.clearRect(0, 0, w, h);
 
     // Background grid
-    ctx.fillStyle = '#111114';
+    ctx.fillStyle = '#0c0c10';
     ctx.fillRect(0, 0, w, h);
 
     // Draw Jersey Silhouette
@@ -72,7 +72,7 @@ export default function StudioPage() {
     // Collar
     ctx.beginPath();
     ctx.arc(220, 65, 42, 0, Math.PI);
-    ctx.fillStyle = '#09090b';
+    ctx.fillStyle = '#060608';
     ctx.fill();
     ctx.lineWidth = 5;
     ctx.strokeStyle = accentColor;
@@ -145,16 +145,16 @@ export default function StudioPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090b]">
+    <div className="min-h-screen flex flex-col bg-[#060608]">
       <Navbar />
       <main className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#c8ff00]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#ff3b1d]">
               Interactive Mockup Creator
             </span>
             <h1 className="text-3xl font-black text-white flex items-center gap-2 mt-1">
-              <Palette className="w-7 h-7 text-[#c8ff00]" /> KP 2D Jersey Design Studio
+              <Palette className="w-7 h-7 text-[#ff3b1d]" /> KP 2D Jersey Design Studio
             </h1>
           </div>
           <div className="flex gap-2">
@@ -162,20 +162,20 @@ export default function StudioPage() {
               onClick={() => setView(view === 'front' ? 'back' : 'front')}
               className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer"
             >
-              <RotateCw className="w-4 h-4 text-[#c8ff00]" /> Switch to{' '}
+              <RotateCw className="w-4 h-4 text-[#ff3b1d]" /> Switch to{' '}
               {view === 'front' ? 'Back' : 'Front'} View
             </button>
             <button
               onClick={downloadMockup}
               className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer"
             >
-              <Download className="w-4 h-4 text-[#c8ff00]" /> Export PNG
+              <Download className="w-4 h-4 text-[#ff3b1d]" /> Export PNG
             </button>
           </div>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 rounded-3xl bg-[#111114] border border-white/10 p-6 flex justify-center">
+          <div className="lg:col-span-6 rounded-3xl bg-[#0c0c10] border border-white/10 p-6 flex justify-center">
             <canvas
               ref={canvasRef}
               width={440}
@@ -184,7 +184,7 @@ export default function StudioPage() {
             />
           </div>
 
-          <div className="lg:col-span-6 p-6 rounded-3xl bg-[#111114] border border-white/10 space-y-6">
+          <div className="lg:col-span-6 p-6 rounded-3xl bg-[#0c0c10] border border-white/10 space-y-6">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                 Base Fabric Color
@@ -263,7 +263,7 @@ export default function StudioPage() {
                   Team Crest / Logo
                 </label>
                 <label className="w-full h-10 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-white flex items-center justify-center gap-2 cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-[#c8ff00]" /> Upload Crest
+                  <Upload className="w-3.5 h-3.5 text-[#ff3b1d]" /> Upload Crest
                   <input type="file" accept="image/*" onChange={handleLogoFile} className="hidden" />
                 </label>
               </div>
@@ -284,7 +284,7 @@ export default function StudioPage() {
 
             <button
               onClick={addCustomToCart}
-              className="w-full py-4 rounded-2xl bg-[#c8ff00] hover:bg-white text-slate-950 font-black text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-4 rounded-2xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" /> Add Custom Studio Kit ({Math.max(12, qty)} pcs)
             </button>
