@@ -1,41 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createFallbackAdminToken } from '@/lib/admin-auth';
-import { getSupabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
+import { createAdminToken } from '@/lib/admin-auth';
 
 export async function POST(req: NextRequest) {
   try {
     const { email, password } = await req.json();
     const cleanEmail = String(email || '').trim().toLowerCase();
 
-    // 1. Try Supabase Auth if configured
-    if (cleanEmail && isSupabaseConfigured()) {
-      const sb = getSupabaseAdmin();
-      if (sb) {
-        const { data, error } = await sb.auth.signInWithPassword({
-          email: cleanEmail,
-          password,
-        });
-        if (!error && data.session) {
-          return NextResponse.json({
-            success: true,
-            token: data.session.access_token,
-            user: { email: data.user.email },
-            mode: 'supabase',
-          });
-        }
-      }
-    }
-
-    // 2. Enforce exact Admin Email & Password
     const expectedEmail = (process.env.ADMIN_EMAIL || 'creativemanoj01@gmail.com').toLowerCase();
     const expectedPassword = process.env.ADMIN_PASSWORD || 'Manoj0123';
 
     if (cleanEmail === expectedEmail && password === expectedPassword) {
       return NextResponse.json({
         success: true,
-        token: createFallbackAdminToken(),
+        token: createAdminToken(),
         user: { email: expectedEmail },
-        mode: isSupabaseConfigured() ? 'supabase-fallback' : 'local',
       });
     }
 

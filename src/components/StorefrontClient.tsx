@@ -380,8 +380,8 @@ export default function StorefrontClient({ initialProducts, settings }: Storefro
             </div>
           </div>
 
-          {/* Animated Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
+          {/* Animated Category Filter Pills (Mobile Horizontal Snap Scroll) */}
+          <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap snap-x">
             {CATEGORIES.map((cat) => {
               const active = category === cat.id;
               return (
@@ -673,7 +673,7 @@ export default function StorefrontClient({ initialProducts, settings }: Storefro
         href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent('Hi KP Sports! I need help with a custom teamwear order.')}`}
         target="_blank"
         rel="noreferrer"
-        className="no-print fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-[#c8ff00] hover:bg-white text-zinc-950 font-black text-xs uppercase tracking-wider shadow-2xl shadow-black/60 inline-flex items-center gap-2 transition-transform hover:scale-105"
+        className="no-print fixed bottom-20 md:bottom-5 right-4 md:right-5 z-40 px-4 py-3 rounded-full bg-[#c8ff00] hover:bg-white text-zinc-950 font-black text-xs uppercase tracking-wider shadow-2xl shadow-black/60 inline-flex items-center gap-2 transition-transform hover:scale-105"
       >
         <MessageCircle className="w-4 h-4" />
         <span className="hidden sm:inline">Design Desk</span>

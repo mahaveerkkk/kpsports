@@ -13,6 +13,8 @@ import {
   Palette,
   Zap,
   PackageSearch,
+  Home,
+  LayoutGrid,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -239,6 +241,33 @@ export default function Navbar({
           </div>
         )}
       </AnimatePresence>
+
+      {/* Sticky Mobile App Bottom Navigation Bar */}
+      <nav className="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#09090b]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 grid grid-cols-5 items-center">
+        <Link href="/" className="flex flex-col items-center gap-1 text-[10px] font-bold text-zinc-400 hover:text-[#c8ff00]">
+          <Home className="w-4 h-4" />
+          <span>Home</span>
+        </Link>
+        <Link href="/#catalog" className="flex flex-col items-center gap-1 text-[10px] font-bold text-zinc-400 hover:text-[#c8ff00]">
+          <LayoutGrid className="w-4 h-4" />
+          <span>Catalog</span>
+        </Link>
+        <Link href="/studio" className="flex flex-col items-center gap-1 text-[10px] font-bold text-[#c8ff00]">
+          <Palette className="w-4 h-4" />
+          <span>Studio</span>
+        </Link>
+        <Link href="/track" className="flex flex-col items-center gap-1 text-[10px] font-bold text-zinc-400 hover:text-[#c8ff00]">
+          <PackageSearch className="w-4 h-4" />
+          <span>Track</span>
+        </Link>
+        <button
+          onClick={openDrawer}
+          className="relative flex flex-col items-center gap-1 text-[10px] font-bold text-white cursor-pointer"
+        >
+          <ShoppingBag className="w-4 h-4 text-[#c8ff00]" />
+          <span>Bag ({totalPieces})</span>
+        </button>
+      </nav>
     </>
   );
 }

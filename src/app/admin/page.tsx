@@ -44,7 +44,6 @@ export default function AdminPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
-  const [backendMode, setBackendMode] = useState<string>('checking');
 
   const [tab, setTab] = useState<Tab>('overview');
   const [products, setProducts] = useState<Product[]>([]);
@@ -111,7 +110,6 @@ export default function AdminPage() {
     const sData = await sRes.json();
 
     setProducts(pData.products || []);
-    setBackendMode(pData.backendMode || 'local-fallback');
     setOrders(oData.orders || []);
     setInquiries(iData.inquiries || []);
     if (sData.settings) setSettings(sData.settings);
@@ -419,7 +417,7 @@ export default function AdminPage() {
               </span>
               <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 mt-0.5">
                 <Database className="w-3 h-3" />
-                {backendMode === 'supabase' ? 'Supabase Live' : 'Local JSON Store'}
+                Production Store Active
               </div>
             </div>
             <Link href="/" className="p-2 rounded-lg bg-white/5 text-slate-400 hover:text-white" title="View Store">
@@ -511,7 +509,7 @@ export default function AdminPage() {
         {tab === 'products' && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <h1 className="text-2xl font-black text-white">Catalog &amp; Supabase Media Manager</h1>
+              <h1 className="text-2xl font-black text-white">Catalog &amp; Product Manager</h1>
               <div className="flex flex-wrap gap-3">
                 <input
                   value={prodSearch}
@@ -519,26 +517,6 @@ export default function AdminPage() {
                   placeholder="Search catalog..."
                   className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white"
                 />
-                {backendMode === 'supabase' && (
-                  <button
-                    onClick={async () => {
-                      const res = await fetch('/api/products/seed', {
-                        method: 'POST',
-                        headers: { Authorization: `Bearer ${token}` },
-                      });
-                      const data = await res.json();
-                      if (res.ok) {
-                        await loadAllData(token);
-                        showToast(`Seeded ${data.seeded} products to Supabase!`);
-                      } else {
-                        showToast(data.error || 'Seed failed');
-                      }
-                    }}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs cursor-pointer"
-                  >
-                    Sync Catalog to Supabase
-                  </button>
-                )}
                 <button
                   onClick={openAddProduct}
                   className="px-4 py-2.5 rounded-xl bg-[#c8ff00] hover:bg-white text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"

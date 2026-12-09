@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminRequest } from '@/lib/admin-auth';
 import { createProduct, listProducts } from '@/lib/data-service';
-import { isSupabaseConfigured } from '@/lib/supabase';
 
 export async function GET(req: NextRequest) {
   try {
     const includeInactive = req.nextUrl.searchParams.get('all') === '1';
     const products = await listProducts(includeInactive);
-    return NextResponse.json({
-      products,
-      backendMode: isSupabaseConfigured() ? 'supabase' : 'local-fallback',
-    });
+    return NextResponse.json({ products });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Failed to load products' },

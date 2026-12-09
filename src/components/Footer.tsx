@@ -3,7 +3,7 @@ import { MessageCircle, ShieldCheck, Truck, Award } from 'lucide-react';
 
 export default function Footer({ whatsappNumber = '919756293395' }: { whatsappNumber?: string }) {
   return (
-    <footer className="no-print border-t border-white/10 bg-[#050507] pt-16 pb-10 px-4 sm:px-6 mt-20">
+    <footer className="no-print border-t border-white/10 bg-[#050507] pt-16 pb-24 md:pb-10 px-4 sm:px-6 mt-20">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-2 space-y-4">
