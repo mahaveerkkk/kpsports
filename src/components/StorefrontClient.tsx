@@ -297,7 +297,7 @@ export default function StorefrontClient({ initialProducts, settings }: Storefro
                   transition={{ duration: 0.35 }}
                   className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0e0e12] shadow-2xl"
                 >
-                  <div className="aspect-[4/3.6] relative overflow-hidden">
+                  <div data-cursor="EXPLORE" className="aspect-[4/3.6] relative overflow-hidden">
                     <img
                       src={activeHero.image}
                       alt={activeHero.title}
@@ -643,7 +643,7 @@ export default function StorefrontClient({ initialProducts, settings }: Storefro
                   {/* Specular light-shine sweep on hover */}
                   <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent z-10" />
 
-                  <Link href={`/products/${product.id}`} className="relative aspect-square overflow-hidden bg-zinc-950">
+                  <Link href={`/products/${product.id}`} data-cursor="CUSTOMIZE" className="relative aspect-square overflow-hidden bg-zinc-950">
                     <img
                       src={product.image}
                       alt={product.title}

@@ -218,6 +218,32 @@ export default function Navbar({
                 </button>
               </div>
 
+              {/* Bulk-Tier Discount Progress Bar */}
+              {totalPieces > 0 && (() => {
+                const nextTier = totalPieces < 25 ? 25 : totalPieces < 50 ? 50 : 100;
+                const nextPct = totalPieces < 25 ? '5%' : totalPieces < 50 ? '10%' : '15%';
+                const progress = Math.min(100, Math.round((totalPieces / nextTier) * 100));
+                const remaining = Math.max(0, nextTier - totalPieces);
+                return (
+                  <div className="px-6 py-3 bg-zinc-900/70 border-b border-white/10 space-y-1.5">
+                    <div className="flex justify-between text-[11px] font-bold">
+                      <span className="text-zinc-300">
+                        {remaining > 0
+                          ? `Add ${remaining} more pcs for ${nextPct} Volume Off`
+                          : 'Max 15% Factory Tier Unlocked!'}
+                      </span>
+                      <span className="text-[#ff3b1d]">{progress}%</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full bg-[#ff3b1d] rounded-full transition-all duration-500"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {items.length === 0 ? (
                   <div className="text-center py-20">

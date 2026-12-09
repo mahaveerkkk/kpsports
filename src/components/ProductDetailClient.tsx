@@ -39,6 +39,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
   const [bulkPaste, setBulkPaste] = useState('');
   const [showBulkModal, setShowBulkModal] = useState(false);
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
   const qty = roster.length;
   const unitPrice = getProductPriceForQty(product.basePrice, qty);
@@ -123,6 +124,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
       sponsorLogo,
       playerRoster: roster,
     });
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 2000);
   }
 
   return (
@@ -391,10 +394,22 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             <button
               type="button"
               onClick={handleAddToBag}
-              className="w-full py-4 rounded-2xl bg-[#ff3b1d] hover:bg-white text-slate-950 font-black text-base inline-flex items-center justify-center gap-2 shadow-xl shadow-[#ff3b1d]/20 transition-all cursor-pointer"
+              className={`w-full py-4 rounded-2xl font-black text-base inline-flex items-center justify-center gap-2 shadow-xl transition-all cursor-pointer ${
+                addedFeedback
+                  ? 'bg-emerald-500 text-slate-950 scale-[0.99]'
+                  : 'bg-[#ff3b1d] hover:bg-white text-slate-950 shadow-[#ff3b1d]/20'
+              }`}
             >
-              <ShoppingBag className="w-5 h-5" /> Add {qty} Custom Jerseys to Kit Bag — ₹
-              {subtotal.toLocaleString('en-IN')}
+              {addedFeedback ? (
+                <>
+                  <Check className="w-5 h-5" /> Added {qty} Jerseys to Kit Bag!
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-5 h-5" /> Add {qty} Custom Jerseys to Kit Bag — ₹
+                  {subtotal.toLocaleString('en-IN')}
+                </>
+              )}
             </button>
           </div>
         </div>
