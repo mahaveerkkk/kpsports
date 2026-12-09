@@ -1,26 +1,8 @@
-# Dependencies
 node_modules/
-**/node_modules/
-
-# Production builds
-dist/
-**/dist/
-dist-ssr/
-**/dist-ssr/
-
-# Environment variables
+.next/
+.data/
 .env
-.env*.local
-**/.env
-**/.env*.local
-
-# Logs
+.env.*
+!.env.example
 *.log
-logs/
-**/logs/
-
-# Editor directories and system files
-.vscode/
-.idea/
 .DS_Store
-Thumbs.db
